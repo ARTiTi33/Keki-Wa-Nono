@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette terreuse et gourmande */
+  --color-cream: #F5EDD8;
+  --color-cream-light: #FAF5EC;
+  --color-beige: #EDE0C4;
+  --color-terracotta: #B5644A;
+  --color-terracotta-light: #C9776A;
+  --color-caramel: #C8956C;
+  --color-brown: #3D2B1F;
+  --color-brown-light: #6B4C3B;
+
+  /* Typographie */
+  --font-heading: var(--font-cormorant);
+  --font-body: var(--font-lora);
+
+  /* Rayons organiques */
+  --radius-organic: 60% 40% 55% 45% / 50% 55% 45% 50%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* compense la nav fixe sur les ancres */
+}
+
+body {
+  background-color: #F5EDD8;
+  color: #3D2B1F;
+  font-family: var(--font-lora), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; /* empêche les débordements des animations x */
+}
+
+/* Grain de papier en overlay fixe */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/grain.svg');
+  background-size: 200px 200px;
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Guillemets français */
+blockquote p::before { content: '« '; }
+blockquote p::after  { content: ' »'; }
+
+/* Scrollbar discrète */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F5EDD8; }
+::-webkit-scrollbar-thumb { background: #C8956C; border-radius: 3px; }
