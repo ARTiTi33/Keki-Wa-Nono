@@ -57,3 +57,6 @@ blockquote p::after  { content: ' »'; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #F5EDD8; }
 ::-webkit-scrollbar-thumb { background: #C8956C; border-radius: 3px; }
+
+/* Bande photos mobile sans scrollbar visible */
+.scroll-strip::-webkit-scrollbar { display: none; }
