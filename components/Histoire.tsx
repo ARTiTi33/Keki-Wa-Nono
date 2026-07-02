@@ -81,7 +81,7 @@ export default function Histoire() {
               et je les fais vivre à ma façon.
             </p>
             <p>
-              C'est ça, Keki Wa Nono&nbsp;: de la gourmandise sans chichi,
+              C'est ça, Keki Wa Nono&nbsp;: une gourmandise sincère,
               faite maison, pensée pour réconforter.
             </p>
           </div>

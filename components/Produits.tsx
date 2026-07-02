@@ -5,13 +5,28 @@ import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { ease } from "@/lib/motion";
 
-const PRODUITS = [
+const PRODUITS: {
+  id: string;
+  nom: string;
+  description: string;
+  image: string;
+  dualImage?: string;
+  tag: string | null;
+}[] = [
   {
     id: "cookies",
     nom: "Cookies",
     description: "Moelleux, généreux, déclinés en multiples saveurs et formats.",
     image: "/images/produit-cookies.jpg",
     tag: "Le produit phare",
+  },
+  {
+    id: "anniversaire",
+    nom: "Cookie cake & Number cake",
+    description: "Un gâteau d'anniversaire entièrement en cookies ou en chiffres, entièrement personnalisable.",
+    image: "/images/produit-cookie-cake.png",
+    dualImage: "/images/produit-number-cake.png",
+    tag: "Anniversaire",
   },
   {
     id: "biscuits",
@@ -47,12 +62,14 @@ function ProductCard({
   nom,
   description,
   image,
+  dualImage,
   tag,
   delay = 0,
 }: {
   nom: string;
   description: string;
   image: string;
+  dualImage?: string;
   tag: string | null;
   delay?: number;
 }) {
@@ -72,15 +89,41 @@ function ProductCard({
           {tag}
         </span>
       )}
+
+      {/* Zone image — simple ou double côte à côte */}
       <div className="relative aspect-square overflow-hidden">
-        <Image
-          src={image}
-          alt={nom}
-          fill
-          className="object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-out"
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-        />
+        {dualImage ? (
+          <div className="flex h-full w-full">
+            <div className="relative flex-1 overflow-hidden">
+              <Image
+                src={image}
+                alt={`${nom} — cookie cake`}
+                fill
+                className="object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-out"
+                sizes="(max-width: 640px) 25vw, 16vw"
+              />
+            </div>
+            <div className="relative flex-1 overflow-hidden border-l-2 border-cream/60">
+              <Image
+                src={dualImage}
+                alt={`${nom} — number cake`}
+                fill
+                className="object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-out"
+                sizes="(max-width: 640px) 25vw, 16vw"
+              />
+            </div>
+          </div>
+        ) : (
+          <Image
+            src={image}
+            alt={nom}
+            fill
+            className="object-cover group-hover:scale-[1.05] transition-transform duration-500 ease-out"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+          />
+        )}
       </div>
+
       <div className="p-4 flex flex-col gap-1.5 flex-1">
         <h3 className="font-heading text-xl text-brown">{nom}</h3>
         <p className="font-body text-xs text-brown-light leading-relaxed flex-1">{description}</p>
@@ -114,7 +157,7 @@ export default function Produits() {
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {PRODUITS.map((p, i) => (
             <ProductCard key={p.id} {...p} delay={i * 0.08} />
           ))}
